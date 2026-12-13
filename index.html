@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notepad</title>
+<style>
+  body {
+    margin: 0;
+    padding: 16px;
+    font-family: sans-serif;
+    background-color: #f9f9f9;
+  }
+  textarea {
+    width: 100%;
+    height: 85vh;
+    padding: 12px;
+    box-sizing: border-box;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    resize: none;
+  }
+</style>
+</head>
+<body>
+<textarea id="note" placeholder="ここにメモを入力..."></textarea>
+<script>
+  const note = document.getElementById('note');
+  note.value = localStorage.getItem('notepad') || '';
+  note.addEventListener('input', () => {
+    localStorage.setItem('notepad', note.value);
+  });
+</script>
+</body>
+</html>
